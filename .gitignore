@@ -1,0 +1,11 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+env/
+*.pth
+*.png
+*.csv
+.vscode/
+.DS_Store
+*Zone.Identifier
