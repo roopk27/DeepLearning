@@ -1,8 +1,8 @@
-# Dead/Rarely-Used Code Detector using Deep Learning
+# Code Detector using Deep Learning
 
-A comprehensive guide to implementing binary classification for detecting dead or rarely-used code in your SQLite callgraph.
+ Follow below steps for  implementing binary classification for detecting dead or rarely-used code in  SQLite callgraph.
 
-## 📋 Table of Contents
+## Table of Contents
 1. [Project Overview](#project-overview)
 2. [Quick Start](#quick-start)
 3. [Step-by-Step Implementation](#step-by-step-implementation)
@@ -14,7 +14,7 @@ A comprehensive guide to implementing binary classification for detecting dead o
 
 ---
 
-## 🎯 Project Overview
+##  Project Overview
 
 **Goal:** Binary classification to predict whether code is:
 - **Label 0:** Frequently used code
@@ -24,18 +24,11 @@ A comprehensive guide to implementing binary classification for detecting dead o
 - Distribution: 
   - ~1,648 rarely used functions (uses ≤ 2)
   - ~973 frequently used functions (uses > 2)
-
-**Why this is simple:**
-✅ Clear binary labels  
-✅ Straightforward evaluation metrics (accuracy, precision, recall, F1)  
-✅ No complex preprocessing needed  
-✅ Well-defined problem with measurable results  
-
 ---
 
-## 🚀 Quick Start
 
-### Installation
+
+### Basic Installation set-up
 
 ```bash
 # Install dependencies
@@ -61,7 +54,7 @@ python dead_code_detector.py
 
 ---
 
-## 📝 Step-by-Step Implementation
+## Step-by-Step Implementation
 
 ### Step 1: Data Parsing and Feature Extraction
 
@@ -170,7 +163,7 @@ Actual    0    [TN] [FP]
 
 ---
 
-## 🏗️ Model Architectures
+## Model Architectures
 
 ### 1. Multi-Layer Perceptron (MLP) - Default ✅
 **Best for:** Tabular features  
@@ -231,7 +224,7 @@ model = GNNClassifier(input_dim=10, hidden_dim=64, num_layers=3)
 
 ---
 
-## 📊 Understanding the Results
+## Results
 
 ### Expected Performance
 
@@ -270,7 +263,7 @@ ROC-AUC Score: 0.91
 
 ---
 
-## 🎛️ Hyperparameter Tuning
+## Hyperparameter Tuning
 
 ### Key Hyperparameters to Tune
 
@@ -296,260 +289,7 @@ BATCH_SIZE = 32  # Try: 16, 32, 64
 EPOCHS = 100
 ```
 
-### Automated Tuning with Optuna (Optional)
 
-```python
-import optuna
-
-def objective(trial):
-    # Suggest hyperparameters
-    lr = trial.suggest_loguniform('lr', 1e-5, 1e-2)
-    hidden_dim = trial.suggest_int('hidden_dim', 32, 128)
-    dropout = trial.suggest_uniform('dropout', 0.1, 0.5)
-    
-    # Train model with these hyperparameters
-    # ... (training code)
-    
-    return val_accuracy
-
-study = optuna.create_study(direction='maximize')
-study.optimize(objective, n_trials=50)
-
-print(f"Best hyperparameters: {study.best_params}")
-```
-
----
-
-## 🔧 Advanced Features
-
-### 1. Feature Engineering
-
-**Add more features:**
-```python
-# In CallGraphParser.extract_features()
-
-# Complexity metrics
-cyclomatic_complexity = ...
-num_parameters = ...
-
-# Call patterns
-is_recursive = int(func_name in data['calls'])
-max_call_depth = ...
-
-# Name patterns
-is_camel_case = ...
-is_snake_case = ...
-has_common_prefix = ...
-```
-
-### 2. Class Imbalance Handling
-
-If one class dominates:
-
-```python
-from torch.utils.data import WeightedRandomSampler
-
-# Calculate class weights
-class_counts = np.bincount(y_train)
-weights = 1. / class_counts
-sample_weights = weights[y_train]
-
-sampler = WeightedRandomSampler(
-    weights=sample_weights,
-    num_samples=len(sample_weights),
-    replacement=True
-)
-
-train_loader = DataLoader(train_dataset, batch_size=32, sampler=sampler)
-```
-
-### 3. Ensemble Methods
-
-```python
-from alternative_models import EnsembleClassifier
-
-# Create multiple models
-model1 = DeadCodeClassifier(input_dim=10, hidden_dims=[64, 32, 16])
-model2 = LSTMClassifier(input_dim=10)
-model3 = TransformerClassifier(input_dim=10)
-
-# Ensemble
-ensemble = EnsembleClassifier([model1, model2, model3])
-```
-
----
-
-## 🐛 Troubleshooting
-
-### Issue 1: Low Accuracy (~50-60%)
-
-**Possible causes:**
-- Threshold too aggressive/lenient
-- Features not normalized
-- Model underfitting
-
-**Solutions:**
-```python
-# 1. Adjust threshold
-THRESHOLD = 3  # Instead of 2
-
-# 2. Check normalization
-print(X_train.mean(axis=0))  # Should be ~0
-print(X_train.std(axis=0))   # Should be ~1
-
-# 3. Increase model capacity
-model = DeadCodeClassifier(input_dim=10, hidden_dims=[128, 64, 32, 16])
-```
-
-### Issue 2: Overfitting (Train accuracy >> Val accuracy)
-
-**Solutions:**
-```python
-# 1. Increase dropout
-dropout = 0.5
-
-# 2. Add more regularization
-weight_decay = 1e-4
-
-# 3. Early stopping (already implemented)
-
-# 4. Reduce model size
-hidden_dims = [32, 16]
-```
-
-### Issue 3: Slow Training
-
-**Solutions:**
-```python
-# 1. Use GPU if available
-device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
-
-# 2. Increase batch size
-BATCH_SIZE = 64
-
-# 3. Use simpler model
-model = DeadCodeClassifier(input_dim=10, hidden_dims=[32, 16])
-```
-
-### Issue 4: Out of Memory
-
-**Solutions:**
-```python
-# 1. Reduce batch size
-BATCH_SIZE = 16
-
-# 2. Reduce model size
-hidden_dims = [32, 16, 8]
-
-# 3. Clear cache (if using GPU)
-torch.cuda.empty_cache()
-```
-
----
-
-## 📈 Next Steps
-
-### 1. Experiment with Different Thresholds
-```bash
-# Run with different thresholds
-python dead_code_detector.py --threshold 1
-python dead_code_detector.py --threshold 3
-python dead_code_detector.py --threshold 5
-
-# Compare results
-```
-
-### 2. Try Alternative Models
-```python
-# Modify dead_code_detector.py to use different models
-from alternative_models import create_model
-
-model = create_model('transformer', input_dim=10)
-# or
-model = create_model('resnet', input_dim=10)
-```
-
-### 3. Feature Importance Analysis
-```python
-# Add after training
-from sklearn.ensemble import RandomForestClassifier
-
-rf = RandomForestClassifier()
-rf.fit(X_train, y_train)
-
-importances = rf.feature_importances_
-for i, importance in enumerate(importances):
-    print(f"{feature_columns[i]}: {importance:.4f}")
-```
-
-### 4. Visualize Predictions
-```python
-# Add prediction visualization
-import matplotlib.pyplot as plt
-
-# Get predictions
-y_pred_proba = model.predict_proba(X_test)
-
-# Plot
-plt.figure(figsize=(10, 6))
-plt.hist(y_pred_proba[y_test==0, 1], alpha=0.5, label='Frequently Used', bins=50)
-plt.hist(y_pred_proba[y_test==1, 1], alpha=0.5, label='Rarely Used', bins=50)
-plt.xlabel('Predicted Probability (Rarely Used)')
-plt.ylabel('Count')
-plt.legend()
-plt.show()
-```
-
----
-
-## 📚 Additional Resources
-
-### Papers
-- "Learning to Detect Dead Code" (if you want to read academic approaches)
-- "Graph Neural Networks for Code Analysis"
-
-### Tools
-- **PyTorch:** https://pytorch.org/docs/
-- **Scikit-learn:** https://scikit-learn.org/
-- **NetworkX:** https://networkx.org/
-
-### Similar Projects
-- CodeBERT (for code understanding)
-- Code2Vec (for code embeddings)
-- GraphCodeBERT (for graph-based code analysis)
-
----
-
-## 🎯 Success Criteria
-
-Your implementation is successful if:
-✅ Model achieves >75% accuracy  
-✅ Both classes have F1-score >0.70  
-✅ ROC-AUC >0.80  
-✅ Model generalizes well (train/val gap <10%)  
-✅ Can identify genuinely unused functions  
-
----
-
-## 💡 Pro Tips
-
-1. **Start simple:** Use the default MLP model first
-2. **Visualize everything:** Check distributions, correlations, predictions
-3. **Validate manually:** Check if model's predictions make sense
-4. **Document experiments:** Keep track of what works and what doesn't
-5. **Iterate quickly:** Run short experiments to test ideas
-6. **Trust the metrics:** If validation metrics are good, model is good
-7. **Don't overfit to test set:** Only check test performance at the end
-
----
-
-## 🤝 Contributing
-
-Found a bug? Have an improvement? Feel free to:
-- Modify the code
-- Try new features
-- Test different models
-- Share your results
 
 ---
 
