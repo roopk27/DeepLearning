@@ -165,7 +165,7 @@ Actual    0    [TN] [FP]
 
 ## Model Architectures
 
-### 1. Multi-Layer Perceptron (MLP) - Default ✅
+### 1. Multi-Layer Perceptron (MLP) - Default 
 **Best for:** Tabular features  
 **Pros:** Fast, simple, interpretable  
 **Cons:** Doesn't use graph structure  
@@ -293,4 +293,3 @@ EPOCHS = 100
 
 ---
 
-Good luck with your implementation! 🚀
