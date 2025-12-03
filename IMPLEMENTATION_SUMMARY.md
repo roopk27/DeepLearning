@@ -1,17 +1,17 @@
 # Dead Code Detection - Implementation Summary
 
-## 🎯 Your Problem
+## Problem
 Binary classification to predict dead/rarely-used code in SQLite callgraph:
 - **Label 0**: Frequently used code (uses > 2)
 - **Label 1**: Rarely/dead code (uses ≤ 2)
 
-## 📊 Your Data
+## Data
 - **Total functions**: 2,621
 - **Rarely used** (~1,648 functions): 63%
 - **Frequently used** (~973 functions): 37%
 - **Usage range**: 0 to 423 calls
 
-## 🚀 Quick Start (3 Steps)
+## Quick Start (3 Steps)
 
 ### Step 1: Install Dependencies
 ```bash
@@ -39,7 +39,7 @@ This will:
 - Save model and results
 - Generate visualizations
 
-## 📁 Files Created
+## Files Created
 
 ### Core Files
 1. **dead_code_detector.py** - Main training script
@@ -74,7 +74,7 @@ This will:
 7. **requirements.txt** - Dependencies
 8. **README.md** - Complete guide (13KB!)
 
-## 🎓 Usage Examples
+## Usage Examples
 
 ### Train Model
 ```bash
@@ -109,7 +109,7 @@ python cli.py visualize
 python cli.py compare
 ```
 
-## 🏗️ Model Architecture
+## Model Architecture
 
 **Default MLP (Recommended for Start):**
 ```
@@ -126,7 +126,7 @@ Output(2) - Binary classification
 
 **Parameters**: ~5,000 (lightweight!)
 
-## 📊 Features Extracted (10 total)
+## Features Extracted (10 total)
 
 1. **uses** - Number of times function is called
 2. **num_calls** - Number of functions this calls
@@ -139,7 +139,7 @@ Output(2) - Binary classification
 9. **is_internal** - Internal function (0/1)
 10. **has_sqlite_prefix** - Starts with 'sqlite3' (0/1)
 
-## 🎯 Expected Results
+## Expected Results
 
 **Target Performance:**
 - Accuracy: 75-85%
@@ -152,7 +152,7 @@ Output(2) - Binary classification
 - Simple binary classification
 - Graph structure available
 
-## 🔧 Tuning Tips
+## Tuning Tips
 
 ### 1. Adjust Threshold
 ```python
@@ -188,7 +188,7 @@ lr = 0.0001
 lr = 0.01
 ```
 
-## 📈 Next Steps
+## Next Steps
 
 1. **Run quick_start.py** - See your data
 2. **Run dead_code_detector.py** - Train full model
@@ -198,7 +198,7 @@ lr = 0.01
 6. **Try advanced models** - GNN, Transformer, etc.
 7. **Deploy** - Use in your workflow
 
-## 🐛 Common Issues
+## Common Issues
 
 ### Low Accuracy?
 - Check threshold (try 1, 2, 3, 4, 5)
@@ -218,7 +218,7 @@ lr = 0.01
 - Use simpler model
 - Enable GPU (if available)
 
-## 💡 Pro Tips
+## Pro Tips
 
 ✅ Start with default settings  
 ✅ Check visualizations first  
@@ -228,17 +228,16 @@ lr = 0.01
 ✅ Track experiments  
 ✅ Read the full README.md  
 
-## 📚 Resources
+## Resources
 
 - **Full Documentation**: README.md (13KB guide)
 - **PyTorch Docs**: https://pytorch.org
 - **Scikit-learn**: https://scikit-learn.org
 
-## 🎉 You're Ready!
+## You're Ready!
 
 Everything is set up. Just run:
 ```bash
 python quick_start.py
 ```
 
-Good luck! 🚀
