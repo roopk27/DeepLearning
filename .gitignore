@@ -4,7 +4,6 @@ __pycache__/
 venv/
 env/
 *.pth
-*.png
 *.csv
 .vscode/
 .DS_Store
