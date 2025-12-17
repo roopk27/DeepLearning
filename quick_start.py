@@ -14,7 +14,7 @@ import subprocess
 
 def check_dependencies():
     """Check if required packages are installed"""
-    print("🔍 Checking dependencies...")
+    print(" Checking dependencies...")
     
     required = {
         'torch': 'torch',
@@ -36,48 +36,48 @@ def check_dependencies():
             missing.append(package)
     
     if missing:
-        print(f"\n❌ Missing packages: {', '.join(missing)}")
+        print(f"\n Missing packages: {', '.join(missing)}")
         print("\nInstall them with:")
         print(f"pip install {' '.join(missing)} --break-system-packages")
         return False
     
-    print("\n✅ All dependencies installed!")
+    print("\n All dependencies installed!")
     return True
 
 
 def quick_analysis():
     """Run a quick data analysis"""
     print("\n" + "="*60)
-    print("📊 QUICK DATA ANALYSIS")
+    print(" QUICK DATA ANALYSIS")
     print("="*60)
     
     from dead_code_detector import CallGraphParser
-    
+    # change the path to your callgraph file here
     parser = CallGraphParser('/home/roop27/dLProj/callgraph.txt')
     parser.parse()
     df = parser.extract_features(threshold=2)
     
-    print(f"\n📈 Dataset Overview:")
+    print(f"\n Dataset Overview:")
     print(f"  Total functions: {len(df)}")
     print(f"  Rarely used (≤2 uses): {(df['label']==1).sum()} "
           f"({(df['label']==1).sum()/len(df)*100:.1f}%)")
     print(f"  Frequently used (>2 uses): {(df['label']==0).sum()} "
           f"({(df['label']==0).sum()/len(df)*100:.1f}%)")
     
-    print(f"\n📊 Usage Statistics:")
+    print(f"\n Usage Statistics:")
     print(f"  Min uses: {df['uses'].min()}")
     print(f"  Max uses: {df['uses'].max()}")
     print(f"  Mean uses: {df['uses'].mean():.2f}")
     print(f"  Median uses: {df['uses'].median():.0f}")
     
-    print(f"\n🔝 Top 5 Most Used Functions:")
+    print(f"\n Top 5 Most Used Functions:")
     top5 = df.nlargest(5, 'uses')[['function_name', 'uses']]
     for idx, row in top5.iterrows():
         print(f"  • {row['function_name']:40s} ({row['uses']:3d} uses)")
     
     dead = df[df['uses'] == 0]
     if len(dead) > 0:
-        print(f"\n💀 Dead Code (0 uses): {len(dead)} functions")
+        print(f"\n Dead Code (0 uses): {len(dead)} functions")
         for idx, row in dead.head().iterrows():
             print(f"  • {row['function_name']}")
     
@@ -87,7 +87,7 @@ def quick_analysis():
 def quick_train():
     """Train a lightweight model quickly"""
     print("\n" + "="*60)
-    print("🎓 QUICK TRAINING (Fast Mode)")
+    print(" QUICK TRAINING (Fast Mode)")
     print("="*60)
     print("\nThis will train a small model for ~20 epochs")
     print("(For full training, run: python dead_code_detector.py)\n")
@@ -145,7 +145,7 @@ def quick_train():
             print(f"Epoch {epoch+1}/20 - Loss: {train_loss:.4f}, Acc: {train_acc:.2f}%")
     
     # Evaluate
-    print("\n📊 Evaluation:")
+    print("\n Evaluation:")
     y_true, y_pred, y_probs = trainer.evaluate(test_loader)
     
     accuracy = accuracy_score(y_true, y_pred)
@@ -167,14 +167,14 @@ def quick_train():
 def main():
     """Main quick start function"""
     print("="*60)
-    print("🚀 DEAD CODE DETECTOR - QUICK START")
+    print(" DEAD CODE DETECTOR - QUICK START")
     print("="*60)
     print("\nThis script will get you started quickly!")
     print("For full functionality, see README.md\n")
     
     # Step 1: Check dependencies
     if not check_dependencies():
-        print("\n❌ Please install missing dependencies first.")
+        print("\n Please install missing dependencies first.")
         return
     
     # Step 2: Quick analysis
@@ -188,29 +188,17 @@ def main():
         accuracy = quick_train()
         
         if accuracy > 0.75:
-            print("\n🎉 Great results! Your model is performing well!")
+            print("\n Great results! Your model is performing well!")
         else:
-            print("\n💡 Model trained, but accuracy could be improved.")
+            print("\n Model trained, but accuracy could be improved.")
             print("   Try running: python dead_code_detector.py")
     
-    # Final instructions
-    print("\n" + "="*60)
-    print("🎯 NEXT STEPS")
-    print("="*60)
-    print("\n1. Full training:")
-    print("   python dead_code_detector.py")
-    print("\n2. Visualize data:")
-    print("   python visualize_data.py")
-    print("\n3. Make predictions:")
-    print("   python inference.py")
-    print("\n4. Compare models:")
-    print("   python cli.py compare")
-    print("\n5. Read the guide:")
+   
+
+    print("\n Read the guide:")
     print("   cat README.md")
     
-    print("\n" + "="*60)
-    print("✅ Quick start complete!")
-    print("="*60)
+    
 
 
 if __name__ == "__main__":

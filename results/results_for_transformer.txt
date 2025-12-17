@@ -1,0 +1,111 @@
+Using device: cuda
+Parsing callgraph...
+Parsed 2621 functions
+Parsed 2621 functions
+
+Extracting features...
+Computing PageRank...
+
+Dataset statistics:
+Total functions: 2621
+Rarely used (label=1): 1648 (62.9%)
+Frequently used (label=0): 973 (37.1%)
+
+Data split:
+Training set: 1676 samples
+Validation set: 420 samples
+Test set: 525 samples
+
+Model architecture:
+TransformerClassifier(
+  (input_projection): Linear(in_features=3, out_features=64, bias=True)
+  (transformer): TransformerEncoder(
+    (layers): ModuleList(
+      (0-1): 2 x TransformerEncoderLayer(
+        (self_attn): MultiheadAttention(
+          (out_proj): NonDynamicallyQuantizableLinear(in_features=64, out_features=64, bias=True)
+        )
+        (linear1): Linear(in_features=64, out_features=256, bias=True)
+        (dropout): Dropout(p=0.3, inplace=False)
+        (linear2): Linear(in_features=256, out_features=64, bias=True)
+        (norm1): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
+        (norm2): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
+        (dropout1): Dropout(p=0.3, inplace=False)
+        (dropout2): Dropout(p=0.3, inplace=False)
+      )
+    )
+  )
+  (dropout): Dropout(p=0.3, inplace=False)
+  (fc1): Linear(in_features=64, out_features=32, bias=True)
+  (fc2): Linear(in_features=32, out_features=2, bias=True)
+)
+
+Total parameters: 102,370
+
+Starting training...
+Epoch [10/100] Train Loss: 0.2395, Train Acc: 91.65% | Val Loss: 0.2619, Val Acc: 91.90%
+Epoch [20/100] Train Loss: 0.2586, Train Acc: 91.41% | Val Loss: 0.2276, Val Acc: 92.14%
+Epoch [30/100] Train Loss: 0.2204, Train Acc: 92.84% | Val Loss: 0.2061, Val Acc: 92.14%
+
+Early stopping at epoch 38
+
+Best validation accuracy: 92.86%
+
+==================================================
+FINAL EVALUATION ON TEST SET
+==================================================
+
+Classification Report:
+                 precision    recall  f1-score   support
+
+Frequently Used     0.9937    0.8103    0.8927       195
+    Rarely Used     0.8989    0.9970    0.9454       330
+
+       accuracy                         0.9276       525
+      macro avg     0.9463    0.9036    0.9190       525
+   weighted avg     0.9341    0.9276    0.9258       525
+
+
+ROC-AUC Score: 0.9395
+
+Plots saved as 'training_results_transformer.png'
+
+Model saved as 'transformer_dead_code_detector.pth'
+
+==================================================
+EXAMPLE PREDICTIONS
+==================================================
+
+✗ <<null>>
+  Uses: 0, Calls: 689, Label: Rarely Used
+
+✗ absFunc
+  Uses: 1, Calls: 7, Label: Rarely Used
+
+✗ access
+  Uses: 1, Calls: 0, Label: Rarely Used
+
+✗ accessPayloadChecked
+  Uses: 1, Calls: 2, Label: Rarely Used
+
+✗ actionName
+  Uses: 2, Calls: 0, Label: Rarely Used
+
+✓ __errno_location
+  Uses: 29, Calls: 0, Label: Frequently Used
+
+✓ accessPayload
+  Uses: 5, Calls: 20, Label: Frequently Used
+
+✓ addModuleArgument
+  Uses: 7, Calls: 3, Label: Frequently Used
+
+✓ addToSavepointBitvecs
+  Uses: 3, Calls: 1, Label: Frequently Used
+
+✓ allocSpace
+  Uses: 8, Calls: 0, Label: Frequently Used
+
+==================================================
+Training complete!
+==================================================

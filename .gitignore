@@ -9,3 +9,6 @@ env/
 .vscode/
 .DS_Store
 *Zone.Identifier
+*.pth
+best_model.pth
+*_dead_code_detector.pth

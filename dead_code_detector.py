@@ -103,10 +103,10 @@ class CallGraphParser:
             
             # Graph-based features
             try:
-                # How many functions call this function (in-degree)
+                # How many functions call this function = in-degree
                 in_degree = self.graph.in_degree(func_name) if func_name in self.graph else 0
                 
-                # How many functions this calls (out-degree)
+                # How many functions this calls = out-degree
                 out_degree = self.graph.out_degree(func_name) if func_name in self.graph else 0
                 
                 # PageRank centrality
@@ -261,7 +261,7 @@ class Trainer:
         criterion = nn.CrossEntropyLoss()
         optimizer = torch.optim.Adam(self.model.parameters(), lr=lr, weight_decay=weight_decay)
         scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(optimizer, mode='min', 
-                                                                factor=0.5, patience=10, verbose=True)
+                                                                factor=0.5, patience=10)
         
         best_val_acc = 0
         patience_counter = 0
@@ -398,7 +398,7 @@ def main():
     df = parser.extract_features(threshold=THRESHOLD)
     
     # Step 3: Prepare data
-    feature_columns = ['uses', 'num_calls', 'in_degree', 'out_degree', 'pagerank',
+    feature_columns = ['num_calls', 'in_degree', 'out_degree', 'pagerank',
                       'func_length', 'has_number', 'has_underscore', 'is_internal',
                       'has_sqlite_prefix']
     

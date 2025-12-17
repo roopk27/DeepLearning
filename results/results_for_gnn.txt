@@ -1,0 +1,103 @@
+Using device: cuda
+Parsing callgraph...
+Parsed 2621 functions
+Parsed 2621 functions
+
+Extracting features...
+Computing PageRank...
+
+Dataset statistics:
+Total functions: 2621
+Rarely used (label=1): 1648 (62.9%)
+Frequently used (label=0): 973 (37.1%)
+
+Data split:
+Training set: 1676 samples
+Validation set: 420 samples
+Test set: 525 samples
+
+Model architecture:
+GNNClassifier(
+  (input_projection): Linear(in_features=9, out_features=64, bias=True)
+  (convs): ModuleList(
+    (0-2): 3 x GCNConv(64, 64)
+  )
+  (dropout): Dropout(p=0.3, inplace=False)
+  (fc1): Linear(in_features=64, out_features=32, bias=True)
+  (fc2): Linear(in_features=32, out_features=2, bias=True)
+)
+
+Total parameters: 15,266
+
+Starting training...
+Epoch [10/100] Train Loss: 0.6823, Train Acc: 43.14% | Val Loss: 0.6807, Val Acc: 42.62%
+Epoch [20/100] Train Loss: 0.6573, Train Acc: 56.09% | Val Loss: 0.6572, Val Acc: 56.19%
+Epoch [30/100] Train Loss: 0.6260, Train Acc: 57.70% | Val Loss: 0.6195, Val Acc: 56.43%
+Epoch [40/100] Train Loss: 0.5938, Train Acc: 61.87% | Val Loss: 0.5728, Val Acc: 61.43%
+Epoch [50/100] Train Loss: 0.5521, Train Acc: 66.23% | Val Loss: 0.5228, Val Acc: 67.14%
+Epoch [60/100] Train Loss: 0.5274, Train Acc: 72.79% | Val Loss: 0.4981, Val Acc: 73.81%
+Epoch [70/100] Train Loss: 0.5093, Train Acc: 70.41% | Val Loss: 0.4957, Val Acc: 70.71%
+Epoch [80/100] Train Loss: 0.5210, Train Acc: 67.54% | Val Loss: 0.5002, Val Acc: 69.52%
+
+Early stopping at epoch 88
+
+Best validation accuracy: 75.48%
+
+==================================================
+FINAL EVALUATION ON TEST SET
+==================================================
+
+Classification Report:
+                 precision    recall  f1-score   support
+
+Frequently Used     0.6473    0.6872    0.6667       195
+    Rarely Used     0.8082    0.7788    0.7932       330
+
+       accuracy                         0.7448       525
+      macro avg     0.7278    0.7330    0.7299       525
+   weighted avg     0.7484    0.7448    0.7462       525
+
+
+ROC-AUC Score: 0.8137
+
+Plots saved as 'training_results_gnn.png'
+
+Model saved as 'gnn_dead_code_detector.pth'
+
+==================================================
+EXAMPLE PREDICTIONS
+==================================================
+
+✗ <<null>>
+  Uses: 0, Calls: 689, Label: Rarely Used
+
+✗ absFunc
+  Uses: 1, Calls: 7, Label: Rarely Used
+
+✗ access
+  Uses: 1, Calls: 0, Label: Rarely Used
+
+✗ accessPayloadChecked
+  Uses: 1, Calls: 2, Label: Rarely Used
+
+✗ actionName
+  Uses: 2, Calls: 0, Label: Rarely Used
+
+✓ __errno_location
+  Uses: 29, Calls: 0, Label: Frequently Used
+
+✓ accessPayload
+  Uses: 5, Calls: 20, Label: Frequently Used
+
+✓ addModuleArgument
+  Uses: 7, Calls: 3, Label: Frequently Used
+
+✓ addToSavepointBitvecs
+  Uses: 3, Calls: 1, Label: Frequently Used
+
+✓ allocSpace
+  Uses: 8, Calls: 0, Label: Frequently Used
+
+==================================================
+Training complete!
+==================================================

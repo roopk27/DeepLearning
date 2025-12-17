@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Code Detector using Deep Learning
 
  Follow below steps for  implementing binary classification for detecting dead or rarely-used code in  SQLite callgraph.
@@ -11,15 +12,28 @@
 6. [Evaluation Metrics](#evaluation-metrics)
 7. [Hyperparameter Tuning](#hyperparameter-tuning)
 8. [Troubleshooting](#troubleshooting)
+=======
+# Dead Code Detector: Deep Learning for Dead Learning
 
----
+A deep learning-based approach for detecting dead and rarely used code in software systems using call graph analysis.
 
+## Overview
+>>>>>>> 5465b0f (change in the implementation some models removed)
+
+This project uses neural networks to classify functions as either **frequently used** or **dead/rarely used** based on call graph topology and function characteristics. The system is demonstrated on the SQLite database codebase.
+
+<<<<<<< HEAD
 ##  Project Overview
+=======
+## Features
+>>>>>>> 5465b0f (change in the implementation some models removed)
 
-**Goal:** Binary classification to predict whether code is:
-- **Label 0:** Frequently used code
-- **Label 1:** Dead/Rarely-used code
+- **Call Graph Parsing**: Extracts function relationships from LLVM-generated call graphs
+- **Multi-Modal Features**: Combines structural (graph-based) and semantic (name-based) features
+- **Multiple Architectures**: Supports MLP, Transformer, and Graph Neural Network (GNN) models
+- **Comprehensive Evaluation**: Includes accuracy, precision, recall, F1-score, and ROC-AUC metrics
 
+<<<<<<< HEAD
 **Dataset:** SQLite callgraph with 2,621 functions
 - Distribution: 
   - ~1,648 rarely used functions (uses ≤ 2)
@@ -36,24 +50,53 @@ pip install -r requirements.txt --break-system-packages
 
 # Or install individually
 pip install torch numpy pandas scikit-learn networkx matplotlib seaborn --break-system-packages
+=======
+## Project Structure
+
+```
+├── dead_code_detector.py    # Main MLP model and training pipeline
+├── alternative_models.py    # Transformer and GNN architectures
+├── run_for_transformer.py   # Train and evaluate Transformer model
+├── run_for_gnn.py           # Train and evaluate GNN model
+├── quick_start.py           # Interactive quick start script
+├── callgraph.txt            # Input call graph data (required)
+└── README.md
+>>>>>>> 5465b0f (change in the implementation some models removed)
 ```
 
-### Run the Main Model
+## Requirements
+
+Install dependencies:
 
 ```bash
-# Basic usage
-python dead_code_detector.py
-
-# The script will:
-# 1. Parse your callgraph.txt
-# 2. Extract features
-# 3. Train a deep learning model
-# 4. Evaluate performance
-# 5. Save results and visualizations
+pip install torch numpy pandas scikit-learn networkx matplotlib seaborn
 ```
 
----
+For GNN support (optional):
 
+```bash
+pip install torch-geometric
+```
+
+## Usage
+
+### Quick Start
+
+Run the interactive demo to explore the data and train a quick model:
+
+```bash
+python quick_start.py
+```
+
+### Train MLP Model (Baseline)
+
+```bash
+python dead_code_detector.py
+```
+
+### Train Transformer Model
+
+<<<<<<< HEAD
 ## Step-by-Step Implementation
 
 ### Step 1: Data Parsing and Feature Extraction
@@ -293,3 +336,79 @@ EPOCHS = 100
 
 ---
 
+=======
+```bash
+python run_for_transformer.py --callgraph callgraph.txt --epochs 100
+```
+
+Options:
+- `--seq_mode`: Feature sequencing mode (`tokens` or `groups`, default: `groups`)
+- `--lr`: Learning rate (default: 0.001)
+- `--threshold`: Usage threshold for labeling (default: 2)
+
+### Train GNN Model
+
+```bash
+python run_for_gnn.py --callgraph callgraph.txt --epochs 100
+```
+
+Options:
+- `--hidden_dim`: Hidden layer dimension (default: 64)
+- `--num_layers`: Number of GCN layers (default: 3)
+- `--directed`: Use directed edges (default: undirected)
+
+## Dataset
+
+The dataset is derived from SQLite's call graph containing **2,621 functions**:
+- **Frequently used**: 973 samples (37.1%)
+- **Rarely used**: 1,648 samples (62.9%)
+
+### Features
+
+| Feature | Type | Description |
+|---------|------|-------------|
+| `num_calls` | Structural | Number of functions called |
+| `in_degree` | Structural | Functions that call this function |
+| `out_degree` | Structural | Functions called by this function |
+| `pagerank` | Structural | PageRank centrality score |
+| `func_length` | Semantic | Length of function name |
+| `has_number` | Semantic | Contains numeric characters |
+| `has_underscore` | Semantic | Contains underscore |
+| `is_internal` | Semantic | Internal function naming pattern |
+| `has_sqlite_prefix` | Semantic | SQLite-specific prefix |
+
+## Model Architectures
+
+### MLP (Baseline)
+- Fully connected layers: 64 → 32 → 16 → 2
+- Batch normalization and dropout (0.3)
+- ReLU activations
+
+### Transformer
+- Self-attention over feature tokens/groups
+- 2 encoder layers, 4 attention heads
+- Supports 2D (batch, features) or 3D (batch, seq, features) input
+
+### GNN (Graph Convolutional Network)
+- 3-layer GCN operating on the call graph
+- Exploits graph structure for message passing
+- Requires `torch-geometric`
+
+## Output Files
+
+After training, the following files are generated:
+
+- `training_results.png` / `training_results_transformer.png` / `training_results_gnn.png`: Visualization plots
+- `dead_code_detector.pth` / `transformer_dead_code_detector.pth` / `gnn_dead_code_detector.pth`: Saved model checkpoints
+
+
+## References
+
+1. Allamanis et al., "Learning to represent programs with graphs," ICLR 2018
+2. Watson et al., "A systematic literature review on the use of deep learning in software engineering research," ACM TOSEM 2022
+3. LeClair et al., "Improved code summarization via a graph neural network," 2020
+4. Giray et al., "On the use of deep learning in software defect prediction," JSS 2023
+
+
+
+>>>>>>> 5465b0f (change in the implementation some models removed)
