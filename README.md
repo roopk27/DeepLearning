@@ -64,12 +64,29 @@ python quick_start.py
 ### Train MLP Model (Baseline)
 
 ```bash
-python dead_code_detector.py
+
+python -u dead_code_detector.py 2>&1 | tee results_mlp.txt  
 ```
 
 ### Train Transformer Model
 
+```bash
+python -u run_for_transformer.py --callgraph callgraph.txt --threshold 2 --seq_mode groups 2>&1 | tee results_for_transformer.txt
+```
+### Train Transformer Model
+
+```bash
+python -u run_for_transformer.py --callgraph callgraph.txt --threshold 2 --seq_mode groups 2>&1 | tee results_for_transformer.txt
+```
+### Train GNN Model
+```bash
+python -u run_for_gnn.py --callgraph callgraph.txt --threshold 2 2>&1 | tee results_for_gnn.txt
+
+```
+
+
 ## Step-by-Step Implementation
+
 
 ### Step 1: Data Parsing and Feature Extraction
 
